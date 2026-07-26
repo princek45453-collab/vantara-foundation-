@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वंतारा फाउंडेशन — Vantara Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1EDE2;
+    --ink:#20241E;
+    --ink-soft:#54574C;
+    --forest:#1E4B3A;
+    --forest-2:#163829;
+    --clay:#9C5433;
+    --teal:#2E6E74;
+    --gold:#B98A2F;
+    --line: rgba(32,36,30,0.15);
+    --line-strong: rgba(32,36,30,0.3);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Work Sans',sans-serif;line-height:1.6;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  section{padding:70px 0;}
+
+  /* nav */
+  nav.topnav{
+    position:sticky;top:0;z-index:10;background:rgba(241,237,226,0.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.topnav .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:var(--forest-2);}
+  .brand .mark{width:30px;height:30px;flex-shrink:0;}
+  .navlinks{display:flex;gap:26px;font-size:14.5px;font-weight:500;}
+  .navlinks a{text-decoration:none;color:var(--ink-soft);border-bottom:2px solid transparent;padding-bottom:2px;}
+  .navlinks a:hover{color:var(--forest-2);border-color:var(--forest-2);}
+  .nav-cta{
+    background:var(--forest-2);color:var(--paper);padding:9px 18px;font-size:13.5px;font-weight:500;
+    text-decoration:none;border:1px solid var(--forest-2);
+  }
+  @media(max-width:760px){.navlinks{display:none;}}
+
+  /* hero */
+  header.hero{padding:64px 0 40px;}
+  .hero-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:40px;align-items:center;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;
+    color:var(--clay);text-transform:uppercase;margin-bottom:14px;display:block;
+  }
+  .hero h1{font-size:44px;line-height:1.15;color:var(--forest-2);margin-bottom:18px;}
+  .hero p.lead{font-size:16.5px;color:var(--ink-soft);max-width:46ch;margin-bottom:26px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;font-size:14.5px;
+    padding:13px 22px;border:1px solid var(--forest-2);
+  }
+  .btn.primary{background:var(--forest-2);color:var(--paper);}
+  .btn.ghost{background:transparent;color:var(--forest-2);}
+  .btn.primary:hover{background:var(--forest);}
+  .btn.ghost:hover{background:rgba(30,75,58,0.07);}
+
+  .hero-art{display:flex;align-items:center;justify-content:center;}
+
+  /* stat strip */
+  .stat-strip{
+    border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);
+    background:#EAE4D2;
+  }
+  .stat-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:26px 24px;}
+  .stat{text-align:center;}
+  .stat .num{font-family:'Fraunces',serif;font-size:30px;color:var(--forest-2);font-weight:600;}
+  .stat .lbl{font-size:12.5px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+  @media(max-width:700px){.stat-strip .wrap{grid-template-columns:repeat(2,1fr);}}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:44px;align-items:start;}
+  .about h2{font-size:28px;color:var(--forest-2);margin-bottom:16px;}
+  .about p{color:var(--ink-soft);font-size:15.5px;margin-bottom:14px;}
+
+  /* pillars */
+  .pillars-head{text-align:center;max-width:640px;margin:0 auto 40px;}
+  .pillars-head h2{font-size:30px;color:var(--forest-2);margin-bottom:10px;}
+  .pillars-head p{color:var(--ink-soft);font-size:15px;}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .pillar{
+    background:#fff;border:1px solid var(--line-strong);padding:26px 20px;text-align:left;
+    border-top:4px solid var(--forest-2);
+  }
+  .pillar:nth-child(2){border-top-color:var(--gold);}
+  .pillar:nth-child(3){border-top-color:var(--teal);}
+  .pillar:nth-child(4){border-top-color:var(--clay);}
+  .pillar .icon{width:38px;height:38px;margin-bottom:14px;}
+  .pillar h3{font-size:17px;margin-bottom:8px;color:var(--ink);}
+  .pillar p{font-size:13.5px;color:var(--ink-soft);margin:0;}
+  @media(max-width:760px){.pillars{grid-template-columns:repeat(2,1fr);} .about-grid{grid-template-columns:1fr;}}
+  @media(max-width:480px){.pillars{grid-template-columns:1fr;}}
+
+  /* impact */
+  .impact{background:var(--forest-2);color:var(--paper);}
+  .impact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .impact h2{color:var(--paper);font-size:26px;margin-bottom:14px;}
+  .impact p{color:rgba(241,237,226,0.8);font-size:14.5px;}
+  .impact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .impact-card{background:rgba(241,237,226,0.08);border:1px solid rgba(241,237,226,0.18);padding:18px;}
+  .impact-card .num{font-family:'Fraunces',serif;font-size:26px;font-weight:600;}
+  .impact-card .lbl{font-size:12.5px;color:rgba(241,237,226,0.7);font-family:'IBM Plex Mono',monospace;margin-top:4px;}
+  @media(max-width:760px){.impact .wrap{grid-template-columns:1fr;}}
+
+  /* get involved */
+  .involve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .involve-card{
+    border:1px solid var(--line-strong);background:#fff;padding:24px 20px;display:flex;flex-direction:column;gap:10px;
+  }
+  .involve-card h3{font-size:17px;color:var(--forest-2);}
+  .involve-card p{font-size:13.5px;color:var(--ink-soft);margin:0;flex:1;}
+  .involve-card a{font-size:13.5px;font-weight:500;color:var(--clay);text-decoration:none;}
+  @media(max-width:760px){.involve-grid{grid-template-columns:1fr;}}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .contact-info div{margin-bottom:18px;}
+  .contact-info .lbl{font-size:12px;font-family:'IBM Plex Mono',monospace;color:var(--clay);text-transform:uppercase;margin-bottom:4px;}
+  .contact-info .val{font-size:15px;}
+  form.contact-form{display:flex;flex-direction:column;gap:12px;}
+  form.contact-form input, form.contact-form textarea{
+    padding:12px 14px;border:1px solid var(--line-strong);background:#fff;font-family:'Work Sans',sans-serif;font-size:14.5px;
+  }
+  form.contact-form button{
+    padding:13px 20px;background:var(--forest-2);color:var(--paper);border:1px solid var(--forest-2);
+    font-weight:500;cursor:pointer;font-size:14.5px;
+  }
+  form.contact-form button:hover{background:var(--forest);}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+
+  footer{border-top:1px solid var(--line-strong);padding:34px 0;background:#EAE4D2;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--ink-soft);}
+
+  ::placeholder{color:#9a988c;}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4C13 10 10 17 10 24c0 6 4.5 10 10 10s10-4 10-10c0-7-3-14-10-20z" fill="#1E4B3A"/>
+        <path d="M20 4c-2 8-2 16 0 30" stroke="#F1EDE2" stroke-width="1.4"/>
+      </svg>
+      वंतारा फाउंडेशन
+    </div>
+    <div class="navlinks">
+      <a href="#about">हमारे बारे में</a>
+      <a href="#pillars">कार्यक्षेत्र</a>
+      <a href="#impact">प्रभाव</a>
+      <a href="#involve">जुड़ें</a>
+      <a href="#contact">संपर्क</a>
+    </div>
+    <a class="nav-cta" href="#involve">दान करें</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">स्थापित 2019 · भारत</span>
+      <h1>ज़मीन से जुड़ी सेवा, हर जीवन के लिए</h1>
+      <p class="lead">वंतारा फाउंडेशन एक ग्रासरूट संस्था है जो वन्यजीव संरक्षण, शिक्षा, स्वास्थ्य सेवा और आपदा राहत के क्षेत्र में समुदायों के साथ मिलकर काम करती है। [यहां अपने मिशन का असली विवरण जोड़ें]</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#involve">दान करें</a>
+        <a class="btn ghost" href="#involve">स्वयंसेवक बनें</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="110" r="100" fill="#EAE4D2"/>
+        <path d="M110 40C85 65 72 90 72 115c0 22 17 38 38 38s38-16 38-38c0-25-13-50-38-75z" fill="#1E4B3A"/>
+        <path d="M60 165c15-10 35-14 50-14s35 4 50 14" stroke="#9C5433" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <circle cx="72" cy="150" r="6" fill="#B98A2F"/>
+        <circle cx="148" cy="150" r="6" fill="#2E6E74"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="stat-strip">
+  <div class="wrap">
+    <div class="stat"><div class="num">— +</div><div class="lbl">वर्षों की सेवा</div></div>
+    <div class="stat"><div class="num">— +</div><div class="lbl">जीवन प्रभावित</div></div>
+    <div class="stat"><div class="num">— +</div><div class="lbl">गांव/समुदाय</div></div>
+    <div class="stat"><div class="num">— +</div><div class="lbl">स्वयंसेवक</div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about">
+      <h2>हमारे बारे में</h2>
+      <p>[यहां संस्था की शुरुआत की कहानी लिखें — कब, कहां, और किस वजह से वंतारा फाउंडेशन की स्थापना हुई। एक-दो पैराग्राफ काफी हैं।]</p>
+      <p>[संस्थापक/टीम के बारे में संक्षिप्त जानकारी यहां जोड़ें।]</p>
+    </div>
+    <div class="about">
+      <h2>हमारा विज़न</h2>
+      <p>[संस्था का विज़न और मिशन स्टेटमेंट यहां लिखें — जैसे "हर इंसान और हर जीव को सम्मान के साथ जीवन जीने का अधिकार मिले।"]</p>
+      <p>[संस्था की कार्यशैली — समुदाय आधारित, सरकार के साथ साझेदारी, आदि — का संक्षिप्त उल्लेख यहां करें।]</p>
+    </div>
+  </div>
+</section>
+
+<section id="pillars" style="background:#EAE4D2;">
+  <div class="wrap">
+    <div class="pillars-head">
+      <h2>हमारा कार्यक्षेत्र</h2>
+      <p>चार मुख्य क्षेत्रों में हम ज़मीनी स्तर पर काम करते हैं</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M20 6c-8 5-13 12-13 19a13 13 0 0026 0c0-7-5-14-13-19z" fill="#1E4B3A"/></svg>
+        <h3>वन्यजीव संरक्षण</h3>
+        <p>घायल व असहाय वन्यजीवों का बचाव, पुनर्वास और स्थानीय पर्यावरण संरक्षण अभियान। [विवरण यहां जोड़ें]</p>
+      </div>
+      <div class="pillar">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><rect x="6" y="10" width="28" height="20" rx="2" fill="#B98A2F"/><path d="M6 14h28" stroke="#F1EDE2" stroke-width="1.5"/></svg>
+        <h3>शिक्षा</h3>
+        <p>वंचित बच्चों के लिए स्कूल सहायता, छात्रवृत्ति और डिजिटल साक्षरता कार्यक्रम। [विवरण यहां जोड़ें]</p>
+      </div>
+      <div class="pillar">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M20 34s-12-8-12-17a7 7 0 0112-5 7 7 0 0112 5c0 9-12 17-12 17z" fill="#2E6E74"/></svg>
+        <h3>स्वास्थ्य सेवा</h3>
+        <p>ग्रामीण इलाकों में मुफ्त स्वास्थ्य शिविर, टीकाकरण अभियान और स्वास्थ्य जागरूकता। [विवरण यहां जोड़ें]</p>
+      </div>
+      <div class="pillar">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M20 5l16 28H4L20 5z" fill="#9C5433"/><rect x="18.5" y="16" width="3" height="9" fill="#F1EDE2"/><rect x="18.5" y="27" width="3" height="3" fill="#F1EDE2"/></svg>
+        <h3>आपदा राहत</h3>
+        <p>बाढ़, सूखा और अन्य आपदाओं में राहत सामग्री वितरण और पुनर्वास सहायता। [विवरण यहां जोड़ें]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact" class="impact">
+  <div class="wrap">
+    <div>
+      <h2>हमारा प्रभाव</h2>
+      <p>ये आंकड़े placeholder हैं — कृपया अपने असली वार्षिक रिपोर्ट के आंकड़ों से बदलें।</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card"><div class="num">—</div><div class="lbl">वन्यजीव बचाए गए</div></div>
+      <div class="impact-card"><div class="num">—</div><div class="lbl">बच्चों को शिक्षा सहायता</div></div>
+      <div class="impact-card"><div class="num">—</div><div class="lbl">स्वास्थ्य शिविर आयोजित</div></div>
+      <div class="impact-card"><div class="num">—</div><div class="lbl">आपदा राहत परिवार</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="involve">
+  <div class="wrap">
+    <div class="pillars-head">
+      <h2>जुड़ें हमारे साथ</h2>
+      <p>आप कई तरीकों से वंतारा फाउंडेशन के काम में योगदान दे सकते हैं</p>
+    </div>
+    <div class="involve-grid">
+      <div class="involve-card">
+        <h3>दान करें</h3>
+        <p>आपका छोटा सा योगदान भी किसी परिवार या जीव की ज़िंदगी बदल सकता है। [Payment link / UPI ID यहां जोड़ें]</p>
+        <a href="#contact">दान की जानकारी →</a>
+      </div>
+      <div class="involve-card">
+        <h3>स्वयंसेवक बनें</h3>
+        <p>अपना समय और कौशल दान करें — फील्ड वर्क, टीचिंग या मेडिकल कैंप में सहयोग करें। [विवरण यहां जोड़ें]</p>
+        <a href="#contact">आवेदन करें →</a>
+      </div>
+      <div class="involve-card">
+        <h3>पार्टनर बनें</h3>
+        <p>कॉर्पोरेट CSR, अन्य NGO या सरकारी विभाग के साथ साझेदारी के लिए संपर्क करें। [विवरण यहां जोड़ें]</p>
+        <a href="#contact">बात करें →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:#EAE4D2;">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <h2 style="font-size:26px;color:var(--forest-2);margin-bottom:20px;">संपर्क करें</h2>
+      <div>
+        <div class="lbl">पता</div>
+        <div class="val">[संस्था का पूरा पता यहां लिखें]</div>
+      </div>
+      <div>
+        <div class="lbl">फ़ोन</div>
+        <div class="val">[फ़ोन नंबर यहां लिखें]</div>
+      </div>
+      <div>
+        <div class="lbl">ईमेल</div>
+        <div class="val">[ईमेल यहां लिखें]</div>
+      </div>
+      <div>
+        <div class="lbl">रजिस्ट्रेशन</div>
+        <div class="val">[NGO दर्ज़ीकरण / 80G / 12A नंबर यहां लिखें]</div>
+      </div>
+    </div>
+    <form class="contact-form">
+      <input type="text" placeholder="आपका नाम" required>
+      <input type="email" placeholder="ईमेल पता" required>
+      <textarea rows="4" placeholder="आपका संदेश"></textarea>
+      <button type="submit">संदेश भेजें</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> वंतारा फाउंडेशन. सर्वाधिकार सुरक्षित.</span>
+    <span>यह वेबसाइट अभी सैंपल कंटेंट के साथ है — कृपया असली जानकारी से अपडेट करें.</span>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
